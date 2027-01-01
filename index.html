@@ -12,6 +12,13 @@
       name="description"
       content="5,000 British Museum objects piled at Bloomsbury — press one button and watch them stream home along glowing arcs to 88 nations."
     />
+    <!-- PWA: installable on phones / low-power hardware -->
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <meta name="theme-color" content="#0a1020" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Return Home" />
+    <link rel="apple-touch-icon" href="./icons/icon-192.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -143,5 +150,13 @@
         </div>
       </div>
     </div>
+    <script>
+      // PWA: register the service worker (offline + installable). Non-fatal.
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', function () {
+          navigator.serviceWorker.register('./sw.js').catch(function () {});
+        });
+      }
+    </script>
   </body>
 </html>
